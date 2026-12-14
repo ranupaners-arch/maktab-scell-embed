@@ -69,3 +69,41 @@ maktabahku/
 - Id kitab tidak boleh berubah setelah diterbitkan.
 - Chunk jangan terlalu panjang, satu hadits atau satu doa satu chunk.
 - Sumber teks selalu dicatat di manifest.
+
+## Frontend (web/)
+
+Antarmuka web MaktabahKu ada di folder `web/`, dibangun dengan
+TanStack Start dan Tailwind CSS. Halaman yang tersedia: beranda,
+pencarian, detail kitab, dan kategori.
+
+Menjalankan secara lokal:
+
+```bash
+cd web
+npm install
+npm run dev
+```
+
+Lalu buka http://localhost:3000. Build produksi: `npm run build`,
+pratinjau hasil build: `npm run preview`.
+
+Struktur `web/`:
+
+```
+web/
+├── .env.example          # contoh variabel lingkungan
+├── src/
+│   ├── routes/           # halaman: beranda, cari, kitab/$id, kategori/$slug
+│   ├── components/ui.tsx # sampul kitab, kartu kitab, kotak pencarian
+│   └── lib/
+│       ├── data.ts       # data contoh kitab dan chunk
+│       └── search.ts     # pencarian demo, siap diganti pgvector + RouterKu
+└── package.json
+```
+
+Pencarian saat ini memakai data contoh lokal. Untuk produksi, isi
+`.env` dari `.env.example` (SUPABASE_URL, SUPABASE_ANON_KEY,
+ROUTERKU_API_KEY, ROUTERKU_BASE_URL), lalu ganti isi `cariKitab`
+di `src/lib/search.ts` dengan embedding query lewat RouterKu dan
+pencarian vektor di Supabase pgvector. Bentuk hasilnya sudah sama,
+jadi tampilan tidak perlu berubah.

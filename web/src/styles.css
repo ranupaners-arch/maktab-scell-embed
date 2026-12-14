@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-kertas: #faf8f4;
+  --color-permukaan: #ffffff;
+  --color-tinta: #1a1a18;
+  --color-redup: #6b675f;
+  --color-garis: #e5e0d5;
+  --color-aksen: #14532d;
+  --color-aksen-lembut: #e8f0e9;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-arab: "Amiri", "Scheherazade New", Georgia, serif;
+}
+
+body {
+  background: var(--color-kertas);
+  color: var(--color-tinta);
+  font-family: var(--font-sans);
+  margin: 0;
+}
+
+.font-arab {
+  font-family: var(--font-arab);
+}
