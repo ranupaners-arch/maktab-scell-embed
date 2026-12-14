@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "MaktabahKu KB Manifest",
+  "type": "object",
+  "required": ["id", "title", "category", "language", "chunks"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+    "title": {"type": "string"},
+    "category": {"type": "string", "enum": ["dua", "hadith", "fiqh", "tafsir"]},
+    "language": {"type": "array", "items": {"type": "string"}},
+    "source": {"type": "string"},
+    "chunks": {"type": "integer", "minimum": 0},
+    "embedding_model": {"type": ["string", "null"]},
+    "dimensions": {"type": ["integer", "null"]}
+  },
+  "additionalProperties": true
+}

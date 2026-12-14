@@ -1,0 +1,11 @@
+{
+  "name": "maktabahku",
+  "version": "0.1.0",
+  "embedding": {
+    "provider": "routerku",
+    "base_url": "https://api.kukerjain.dev/v1",
+    "model": null,
+    "dimensions": null
+  },
+  "knowledge_bases": []
+}
